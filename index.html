@@ -453,6 +453,72 @@
           <!-- SIDEBAR: FORM & ANALYTICS -->
           <div class="space-y-6">
             
+
+            <!-- LANÇAMENTO EM LOTE + COLAR LISTA (modo segunda-feira) -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-emerald-200 shadow-sm min-w-0 overflow-hidden">
+              <h3 class="font-bold text-slate-900 text-base mb-1">⚡ Lançar vários de uma vez</h3>
+              <p class="text-xs text-slate-500 mb-4">Pra segunda-feira: escolhe os padrões uma vez, lança só descrição + valor, ou cola a lista do fim de semana.</p>
+
+              <div class="grid grid-cols-2 gap-2.5 mb-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Data padrão</label>
+                  <input id="lote-data" type="date" class="w-full min-w-0 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Carteira</label>
+                  <select id="lote-conta" class="w-full px-3 py-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                    <option value="salario">💰 Salário</option>
+                    <option value="va">🛒 V. Alimentação</option>
+                    <option value="vc">⛽ V. Combustível</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Titular</label>
+                  <select id="lote-pessoa" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                    <option value="Yudi">👦 Yudi</option>
+                    <option value="Ana">👩 Ana</option>
+                    <option value="Casal">👫 Casal (50/50)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Tipo / Status</label>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <select id="lote-tipo" class="w-full min-w-0 px-2 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                      <option value="variavel" selected>Variável</option>
+                      <option value="fixo">Fixo</option>
+                      <option value="ganho">Ganho</option>
+                    </select>
+                    <select id="lote-status" class="w-full min-w-0 px-2 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                      <option value="pago" selected>Pago</option>
+                      <option value="pendente">Pendente</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Colar lista (um gasto por linha)</label>
+              <textarea id="lote-texto" rows="4" placeholder="sábado mercado 180 VA&#10;domingo iFood 65&#10;gasolina 100 VC&#10;cinema 40 casal" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-y"></textarea>
+              <button id="lote-parse" type="button" class="w-full mt-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl transition-all text-xs uppercase tracking-wider">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Transformar em linhas
+              </button>
+
+              <div id="lote-linhas" class="space-y-2.5 mt-4"></div>
+              <datalist id="lote-descricoes"></datalist>
+
+              <div class="flex items-center justify-between gap-2 mt-3">
+                <button id="lote-add" type="button" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+                  <i class="fa-solid fa-plus mr-1"></i> Nova linha
+                </button>
+                <button id="lote-limpar" type="button" class="text-slate-400 hover:text-rose-600 px-2 py-2 text-xs font-bold transition-all">Limpar</button>
+              </div>
+
+              <p id="lote-resumo" class="text-xs font-bold text-slate-600 mt-3" aria-live="polite">Nenhuma linha ainda.</p>
+              <button id="lote-salvar" type="button" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-600/20 transition-all text-xs uppercase tracking-wider" disabled>
+                <i class="fa-solid fa-layer-group mr-1"></i> Salvar todos
+              </button>
+              <p class="text-[10px] text-slate-400 mt-2">Enter na descrição vai pro valor. Enter no valor abre a próxima linha. Categoria, carteira e titular vêm dos padrões e dá pra ajustar linha a linha antes de salvar.</p>
+            </div>
+
             <!-- NEW TRANSACTION FORM -->
             <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm min-w-0 overflow-hidden">
               <h3 class="font-bold text-slate-900 text-base mb-1">Novo Lançamento</h3>
@@ -4530,6 +4596,301 @@
         }
       });
     });
+
+
+    // --- LANÇAMENTO EM LOTE + COLAR LISTA (modo segunda-feira) ---
+    const loteNorm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const loteEl = (id) => document.getElementById(id);
+
+    function loteGuessCategoria(desc) {
+      const d = loteNorm(desc);
+      const regras = [
+        ["🍽️ Alimentação", ["mercado","ifood","restaurante","lanche","pizza","padaria","acougue","hortifruti","comida","almoco","janta","cafe","sorvete","açaí","acai","supermercado","feira"]],
+        ["🚗 Transporte", ["gasolina","combustivel","etanol","diesel","uber","99","onibus","estacionamento","pedagio","moto","carro","oficina","pneu","oleo"]],
+        ["🏠 Moradia", ["aluguel","condominio","luz","energia","agua","internet","gas de cozinha","iptu"]],
+        ["🩺 Saúde", ["farmacia","remedio","medico","dentista","exame","academia","plano de saude"]],
+        ["🎓 Educação", ["faculdade","curso","livro","escola","mensalidade"]],
+        ["📱 Assinaturas", ["netflix","spotify","assinatura","youtube","prime","icloud","google one"]],
+        ["🍦 Lazer", ["cinema","show","viagem","hotel","passeio","jogo","bar","cerveja"]],
+        ["🛍️ Compras", ["roupa","tenis","shopping","amazon","mercado livre","shopee","presente"]],
+        ["💍 Casamento", ["casamento","alianca","noiva","noivo"]],
+        ["💼 Trabalho", ["trabalho","ferramenta","material"]],
+      ];
+      for (const [cat, palavras] of regras) {
+        if (palavras.some(w => d.includes(loteNorm(w)))) return cat;
+      }
+      return "📌 Outros";
+    }
+
+    function loteDataSemana(diaAlvo, baseISO) {
+      // diaAlvo: 0=domingo ... 6=sábado. Volta até o dia mais recente (hoje conta).
+      const base = new Date((baseISO || hojeISO()) + "T00:00:00");
+      let diff = (base.getDay() - diaAlvo + 7) % 7;
+      base.setDate(base.getDate() - diff);
+      return yyyyMMdd(base);
+    }
+
+    function loteParseValor(txt) {
+      // Aceita 180 | 65,90 | 65.90 | 1.234,56 | R$ 180,00
+      let t = String(txt).replace(/\s/g, "");
+      if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
+      const n = Number(t);
+      return Number.isFinite(n) ? round2(n) : 0;
+    }
+
+    function loteParseLinha(linhaOriginal, padroes) {
+      let texto = " " + String(linhaOriginal || "").trim() + " ";
+      if (!texto.trim()) return null;
+      const norm = loteNorm(texto);
+      let data = padroes.data, conta = padroes.conta, pessoa = padroes.pessoa;
+      let tipo = padroes.tipo, status = padroes.status;
+
+      // Data explícita dd/mm[/aaaa] ou aaaa-mm-dd
+      let m = texto.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+      if (m) { data = `${m[1]}-${m[2]}-${m[3]}`; texto = texto.replace(m[0], " "); }
+      else {
+        m = texto.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+        if (m) {
+          const ano = m[3] ? (m[3].length === 2 ? "20" + m[3] : m[3]) : padroes.data.slice(0, 4);
+          data = `${ano}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+          texto = texto.replace(m[0], " ");
+        }
+      }
+
+      // Dia da semana / hoje / ontem
+      const dias = { domingo: [0, "domingo"], segunda: [1, "segunda"], terca: [2, "ter[cç]a"], quarta: [3, "quarta"], quinta: [4, "quinta"], sexta: [5, "sexta"], sabado: [6, "s[aá]bado"] };
+      for (const [nome, [dia, padrao]] of Object.entries(dias)) {
+        const re = new RegExp("\\b" + nome + "(?:-feira)?\\b", "i");
+        if (re.test(loteNorm(texto))) {
+          data = loteDataSemana(dia, padroes.data);
+          texto = texto.replace(new RegExp("\\b" + padrao + "(?:-feira)?\\b", "i"), " ");
+          break;
+        }
+      }
+      if (/\bontem\b/i.test(texto)) { const d = new Date(padroes.data + "T00:00:00"); d.setDate(d.getDate() - 1); data = yyyyMMdd(d); texto = texto.replace(/\bontem\b/i, " "); }
+      if (/\bhoje\b/i.test(texto)) { data = padroes.data; texto = texto.replace(/\bhoje\b/i, " "); }
+
+      // Carteira
+      if (/\bva\b|vale alimenta/i.test(loteNorm(texto))) { conta = "va"; texto = texto.replace(/\bva\b/i, " ").replace(/vale alimenta\w*/i, " "); }
+      else if (/\bvc\b|vale combust/i.test(loteNorm(texto))) { conta = "vc"; texto = texto.replace(/\bvc\b/i, " ").replace(/vale combust\w*/i, " "); }
+      else if (/\bsalario\b/i.test(loteNorm(texto)) && !/caiu|recebi|entrada/.test(loteNorm(texto))) { conta = "salario"; texto = texto.replace(/sal[aá]rio/i, " "); }
+
+      // Pessoa
+      if (/\bcasal\b/i.test(texto)) { pessoa = "Casal"; texto = texto.replace(/\bcasal\b/i, " "); }
+      else if (/\bana\b/i.test(texto)) { pessoa = "Ana"; texto = texto.replace(/\bana\b/i, " "); }
+      else if (/\byudi\b/i.test(texto)) { pessoa = "Yudi"; texto = texto.replace(/\byudi\b/i, " "); }
+
+      // Tipo / status por palavra
+      if (/\b(recebi|entrada|caiu)\b/i.test(loteNorm(texto))) tipo = "ganho";
+      if (/\bpendente\b/i.test(texto)) { status = "pendente"; texto = texto.replace(/\bpendente\b/i, " "); }
+      if (/\bpago\b/i.test(texto)) { status = "pago"; texto = texto.replace(/\bpago\b/i, " "); }
+
+      // Valor: último número da linha
+      const numeros = [...texto.matchAll(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})|\d+(?:[.,]\d{1,2})?)/gi)];
+      let valor = 0;
+      if (numeros.length) {
+        const ultimo = numeros[numeros.length - 1];
+        valor = loteParseValor(ultimo[1]);
+        texto = texto.slice(0, ultimo.index) + " " + texto.slice(ultimo.index + ultimo[0].length);
+      }
+
+      let desc = texto.replace(/\s+/g, " ").replace(/^[-–—:;,. ]+|[-–—:;,. ]+$/g, "").trim();
+      if (desc) desc = desc.charAt(0).toUpperCase() + desc.slice(1);
+      if (!desc && !valor) return null;
+      return { desc, valor, data, conta, pessoa, tipo, status, categoria: loteGuessCategoria(desc) };
+    }
+
+    function lotePadroes() {
+      return {
+        data: loteEl("lote-data").value || hojeISO(),
+        conta: loteEl("lote-conta").value,
+        pessoa: loteEl("lote-pessoa").value,
+        tipo: loteEl("lote-tipo").value,
+        status: loteEl("lote-status").value,
+      };
+    }
+
+    function loteOpcoes(idOrigem, valor) {
+      const origem = document.getElementById(idOrigem);
+      if (!origem) return "";
+      return [...origem.options].map(o =>
+        `<option value="${esc(o.value)}"${o.value === valor ? " selected" : ""}>${esc(o.textContent.trim())}</option>`
+      ).join("");
+    }
+
+    function loteAtualizarResumo() {
+      const linhas = [...loteEl("lote-linhas").children];
+      let validas = 0, gastos = 0, ganhos = 0;
+      linhas.forEach(row => {
+        const desc = row.querySelector(".lote-desc").value.trim();
+        const valor = loteParseValor(row.querySelector(".lote-valor").value);
+        const tipo = row.querySelector(".lote-tipo").value;
+        const data = row.querySelector(".lote-data").value;
+        const aviso = row.querySelector(".lote-aviso");
+        const dup = desc && valor > 0 && (dados || []).some(d =>
+          loteNorm(d.desc) === loteNorm(desc) && Math.abs(parseNumber(d.valor) - valor) < 0.005 && d.data === data);
+        aviso.classList.toggle("hidden", !dup);
+        row.classList.toggle("border-amber-300", !!dup);
+        if (desc && valor > 0) {
+          validas++;
+          if (tipo === "ganho") ganhos += valor; else gastos += valor;
+        }
+      });
+      loteEl("lote-resumo").textContent = validas
+        ? `${validas} ${validas === 1 ? "lançamento pronto" : "lançamentos prontos"} · Gastos ${formatBRL(gastos)}${ganhos ? " · Ganhos " + formatBRL(ganhos) : ""}`
+        : "Nenhuma linha pronta ainda. Preenche descrição e valor.";
+      loteEl("lote-salvar").disabled = !validas;
+      loteEl("lote-salvar").innerHTML = `<i class="fa-solid fa-layer-group mr-1"></i> Salvar todos${validas ? " (" + validas + ")" : ""}`;
+    }
+
+    function lotePopularDescricoes() {
+      const vistas = new Set(), opcoes = [];
+      [...(dados || [])].sort((a, b) => (b.data || "").localeCompare(a.data || "")).forEach(d => {
+        const chave = loteNorm(d.desc);
+        if (d.desc && !vistas.has(chave)) { vistas.add(chave); opcoes.push(d.desc); }
+      });
+      loteEl("lote-descricoes").innerHTML = opcoes.slice(0, 80).map(d => `<option value="${esc(d)}"></option>`).join("");
+    }
+
+    function loteAddLinha(prefill = {}, focar = false) {
+      const padroes = lotePadroes();
+      const v = { desc: "", valor: "", data: padroes.data, conta: padroes.conta, pessoa: padroes.pessoa,
+                  tipo: padroes.tipo, status: padroes.status, categoria: "📌 Outros", ...prefill };
+      const row = document.createElement("div");
+      row.className = "rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 space-y-2";
+      const inp = "px-2.5 py-2 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500";
+      row.innerHTML = `
+        <div class="flex gap-1.5">
+          <input class="lote-desc flex-1 min-w-0 ${inp}" type="text" list="lote-descricoes" placeholder="Descrição (ex.: Mercado)" value="${esc(v.desc)}" />
+          <input class="lote-valor w-24 shrink-0 ${inp}" type="text" inputmode="decimal" placeholder="0,00" value="${v.valor ? esc(String(v.valor).replace(".", ",")) : ""}" />
+          <button type="button" class="lote-remover shrink-0 w-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 font-bold" title="Remover linha">×</button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <input class="lote-data min-w-0 ${inp}" type="date" value="${esc(v.data)}" />
+          <select class="lote-categoria min-w-0 ${inp}">${loteOpcoes("categoria", v.categoria)}</select>
+          <select class="lote-conta min-w-0 ${inp}">${loteOpcoes("conta", v.conta)}</select>
+          <select class="lote-pessoa min-w-0 ${inp}">${loteOpcoes("pessoa", v.pessoa)}</select>
+          <select class="lote-tipo min-w-0 ${inp}">${loteOpcoes("tipo", v.tipo)}</select>
+          <select class="lote-status min-w-0 ${inp}">
+            <option value="pago"${v.status === "pago" ? " selected" : ""}>Pago</option>
+            <option value="pendente"${v.status === "pendente" ? " selected" : ""}>Pendente</option>
+          </select>
+        </div>
+        <p class="lote-aviso hidden text-[10px] font-bold text-amber-700">⚠️ Já existe um lançamento igual (mesma descrição, valor e data). Confere se não é duplicado.</p>`;
+
+      const descEl = row.querySelector(".lote-desc");
+      const valorEl = row.querySelector(".lote-valor");
+      descEl.addEventListener("focus", lotePopularDescricoes);
+      descEl.addEventListener("change", () => {
+        const desc = descEl.value.trim();
+        if (!desc) return;
+        const historico = [...(dados || [])].sort((a, b) => (b.data || "").localeCompare(a.data || ""))
+          .find(d => loteNorm(d.desc) === loteNorm(desc));
+        if (historico) {
+          if (historico.categoria) row.querySelector(".lote-categoria").value = historico.categoria;
+          if (historico.conta) row.querySelector(".lote-conta").value = historico.conta;
+          if (historico.pessoa) row.querySelector(".lote-pessoa").value = historico.pessoa;
+          if (historico.tipo) row.querySelector(".lote-tipo").value = historico.tipo;
+        } else {
+          row.querySelector(".lote-categoria").value = loteGuessCategoria(desc);
+        }
+        loteAtualizarResumo();
+      });
+      descEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); valorEl.focus(); valorEl.select(); }
+      });
+      valorEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (descEl.value.trim() && loteParseValor(valorEl.value) > 0) loteAddLinha({}, true);
+          else descEl.focus();
+        }
+      });
+      row.addEventListener("input", loteAtualizarResumo);
+      row.addEventListener("change", loteAtualizarResumo);
+      row.querySelector(".lote-remover").addEventListener("click", () => {
+        row.remove();
+        if (!loteEl("lote-linhas").children.length) loteAddLinha();
+        loteAtualizarResumo();
+      });
+
+      loteEl("lote-linhas").appendChild(row);
+      loteAtualizarResumo();
+      if (focar) descEl.focus();
+      return row;
+    }
+
+    function loteInicializar() {
+      if (!loteEl("lote-linhas")) return;
+      loteEl("lote-data").value = hojeISO();
+      loteAddLinha();
+
+      loteEl("lote-add").addEventListener("click", () => loteAddLinha({}, true));
+      loteEl("lote-limpar").addEventListener("click", () => {
+        loteEl("lote-linhas").innerHTML = "";
+        loteEl("lote-texto").value = "";
+        loteAddLinha({}, true);
+      });
+
+      loteEl("lote-parse").addEventListener("click", () => {
+        const texto = loteEl("lote-texto").value.trim();
+        if (!texto) return showToast("info", "Cola a lista primeiro", "Um gasto por linha, ex.: sábado mercado 180 VA");
+        const padroes = lotePadroes();
+        const itens = texto.split(/\n+/).map(l => loteParseLinha(l, padroes)).filter(Boolean);
+        if (!itens.length) return showToast("danger", "Não entendi a lista", "Confere se cada linha tem descrição e valor.");
+        // Remove linhas vazias atuais antes de colar as novas
+        [...loteEl("lote-linhas").children].forEach(row => {
+          if (!row.querySelector(".lote-desc").value.trim() && !row.querySelector(".lote-valor").value.trim()) row.remove();
+        });
+        itens.forEach(item => loteAddLinha(item));
+        loteEl("lote-texto").value = "";
+        loteAtualizarResumo();
+        const semValor = itens.filter(i => !i.valor || !i.desc).length;
+        showToast(semValor ? "info" : "success", `${itens.length} ${itens.length === 1 ? "linha criada" : "linhas criadas"}`,
+          semValor ? `${semValor} precisa conferir descrição/valor antes de salvar.` : "Confere e clica em Salvar todos.");
+      });
+
+      loteEl("lote-salvar").addEventListener("click", async () => {
+        if (!currentUser) return showToast("info", "Entra primeiro", "Faz login para salvar os lançamentos.");
+        if (ocupado) return;
+        const hoje = hojeISO();
+        const linhas = [...loteEl("lote-linhas").children].map(row => {
+          const desc = row.querySelector(".lote-desc").value.trim();
+          const valor = loteParseValor(row.querySelector(".lote-valor").value);
+          if (!desc || valor <= 0) return null;
+          const pago = row.querySelector(".lote-status").value === "pago";
+          const data = row.querySelector(".lote-data").value || hoje;
+          return {
+            descricao: desc, valor,
+            categoria: row.querySelector(".lote-categoria").value,
+            tipo: row.querySelector(".lote-tipo").value,
+            conta: row.querySelector(".lote-conta").value,
+            pessoa: row.querySelector(".lote-pessoa").value,
+            data, data_vencimento: data, pago,
+            data_pagamento: pago ? hoje : null,
+            user_id: currentUser.id,
+          };
+        }).filter(Boolean);
+        if (!linhas.length) return;
+
+        ocupado = true;
+        loteEl("lote-salvar").disabled = true;
+        let error;
+        try { ({ error } = await clienteSupabase.from("lancamentos").insert(linhas)); }
+        finally { ocupado = false; }
+
+        if (error) {
+          loteAtualizarResumo();
+          return showToast("danger", "Erro ao salvar em lote", msgErro(error));
+        }
+        loteEl("lote-linhas").innerHTML = "";
+        loteAddLinha();
+        await carregarDados();
+        lotePopularDescricoes();
+        showToast("success", "Tudo lançado! 🎉", `${linhas.length} ${linhas.length === 1 ? "lançamento salvo" : "lançamentos salvos"} de uma vez.`);
+      });
+    }
+    loteInicializar();
 
     buildMonthSelect();
     syncMonthUI();

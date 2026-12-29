@@ -1,0 +1,1 @@
+{"dependencies":{"jsdom":"^31.3.0"},"name":"ya-finances-testes","private":true,"scripts":{"test":"node robo-teste-lote.mjs"},"type":"module"}
